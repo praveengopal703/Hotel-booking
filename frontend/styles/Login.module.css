@@ -1,0 +1,688 @@
+/* =========================================
+   AUTH PAGE
+========================================= */
+
+.container {
+  min-height: calc(100vh - var(--navbar-height));
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 50px 20px;
+
+  background:
+    radial-gradient(circle at top left,
+      rgba(212, 175, 55, 0.08),
+      transparent 35%),
+    radial-gradient(circle at bottom right,
+      rgba(18, 18, 18, 0.05),
+      transparent 35%),
+    var(--background);
+}
+
+
+/* =========================================
+   AUTH CARD
+========================================= */
+
+.formCard {
+  width: 100%;
+  max-width: 460px;
+
+  background: rgba(255, 255, 255, 0.98);
+
+  padding: 42px;
+
+  border-radius: var(--radius-lg);
+
+  border: 1px solid rgba(212, 175, 55, 0.15);
+
+  box-shadow: var(--shadow-lg);
+
+  animation: authCardIn 0.5s ease forwards;
+}
+
+@keyframes authCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+
+/* =========================================
+   LOGO / BRAND
+========================================= */
+
+.logo {
+  text-align: center;
+
+  margin-bottom: 25px;
+}
+
+.logo h1 {
+  margin: 0;
+
+  font-family: 'Playfair Display', serif;
+
+  font-size: 2rem;
+
+  letter-spacing: 3px;
+
+  color: var(--primary);
+}
+
+.logo span {
+  display: block;
+
+  margin-top: 5px;
+
+  color: var(--secondary);
+
+  font-size: 0.75rem;
+
+  font-weight: 600;
+
+  letter-spacing: 3px;
+
+  text-transform: uppercase;
+}
+
+
+/* =========================================
+   HEADING
+========================================= */
+
+.formCard h2 {
+  text-align: center;
+
+  margin: 0 0 8px;
+
+  color: var(--primary);
+
+  font-size: 1.8rem;
+}
+
+.subtitle {
+  text-align: center;
+
+  color: var(--text-light);
+
+  font-size: 0.9rem;
+
+  margin-bottom: 30px;
+}
+
+
+/* =========================================
+   GOLD DIVIDER
+========================================= */
+
+.divider {
+  width: 50px;
+
+  height: 3px;
+
+  margin: 12px auto 25px;
+
+  background: linear-gradient(90deg,
+      var(--secondary),
+      var(--secondary-hover));
+
+  border-radius: 5px;
+}
+
+
+/* =========================================
+   FORM
+========================================= */
+
+.form {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 18px;
+}
+
+
+/* =========================================
+   FORM GROUP
+========================================= */
+
+.formGroup {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 7px;
+}
+
+.formGroup label {
+  color: var(--text);
+
+  font-size: 0.88rem;
+
+  font-weight: 600;
+
+  letter-spacing: 0.2px;
+}
+
+
+/* =========================================
+   INPUT WRAPPER
+========================================= */
+
+.inputWrapper {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+}
+
+.inputWrapper input {
+  padding-right: 45px;
+}
+
+
+/* =========================================
+   INPUT
+========================================= */
+
+.formGroup input {
+  width: 100%;
+
+  padding: 13px 15px;
+
+  border: 1px solid var(--border);
+
+  border-radius: var(--radius);
+
+  background: var(--surface);
+
+  color: var(--text);
+
+  font-family: 'Outfit', sans-serif;
+
+  font-size: 0.95rem;
+
+  outline: none;
+
+  transition: var(--transition);
+}
+
+.formGroup input:hover {
+  border-color: #c9c9c9;
+}
+
+.formGroup input:focus {
+  border-color: var(--secondary);
+
+  box-shadow:
+    0 0 0 3px rgba(212, 175, 55, 0.12);
+
+  background: #fff;
+}
+
+.formGroup input::placeholder {
+  color: #aaa;
+}
+
+
+/* =========================================
+   PASSWORD TOGGLE
+========================================= */
+
+.passwordToggle {
+  position: absolute;
+
+  right: 12px;
+
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  background: transparent;
+
+  border: none;
+
+  color: var(--text-light);
+
+  font-size: 0.85rem;
+
+  padding: 5px;
+
+  cursor: pointer;
+}
+
+.passwordToggle:hover {
+  color: var(--secondary);
+}
+
+
+/* =========================================
+   FORGOT PASSWORD
+========================================= */
+
+.formOptions {
+  display: flex;
+
+  justify-content: flex-end;
+
+  margin-top: -8px;
+}
+
+.forgotPassword {
+  color: var(--secondary);
+
+  font-size: 0.85rem;
+
+  font-weight: 500;
+}
+
+.forgotPassword:hover {
+  color: var(--secondary-hover);
+
+  text-decoration: underline;
+}
+
+
+/* =========================================
+   SUBMIT BUTTON
+========================================= */
+
+.submitBtn {
+  width: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 14px 20px;
+
+  margin-top: 5px;
+
+  background: linear-gradient(135deg,
+      var(--secondary),
+      var(--secondary-hover));
+
+  color: var(--white);
+
+  border: none;
+
+  border-radius: var(--radius);
+
+  font-family: 'Outfit', sans-serif;
+
+  font-size: 1rem;
+
+  font-weight: 600;
+
+  letter-spacing: 0.3px;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 5px 18px rgba(212, 175, 55, 0.25);
+
+  transition: var(--transition);
+}
+
+.submitBtn:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 8px 25px rgba(212, 175, 55, 0.4);
+}
+
+.submitBtn:active {
+  transform: translateY(0);
+}
+
+.submitBtn:disabled {
+  opacity: 0.65;
+
+  cursor: not-allowed;
+
+  transform: none;
+
+  box-shadow: none;
+}
+
+
+/* =========================================
+   LOADING SPINNER
+========================================= */
+
+.spinner {
+  width: 18px;
+
+  height: 18px;
+
+  border: 2px solid rgba(255, 255, 255, 0.4);
+
+  border-top-color: white;
+
+  border-radius: 50%;
+
+  animation: authSpin 0.7s linear infinite;
+}
+
+@keyframes authSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =========================================
+   ERROR
+========================================= */
+
+.error {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  background: #fee2e2;
+
+  color: #991b1b;
+
+  padding: 12px 14px;
+
+  border-radius: var(--radius);
+
+  border-left: 4px solid var(--danger);
+
+  margin-bottom: 18px;
+
+  font-size: 0.88rem;
+
+  font-weight: 500;
+
+  animation: slideDown 0.3s ease;
+}
+
+
+/* =========================================
+   SUCCESS MESSAGE
+========================================= */
+
+.success {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  background: #d1fae5;
+
+  color: #065f46;
+
+  padding: 12px 14px;
+
+  border-radius: var(--radius);
+
+  border-left: 4px solid var(--success);
+
+  margin-bottom: 18px;
+
+  font-size: 0.88rem;
+
+  font-weight: 500;
+
+  animation: slideDown 0.3s ease;
+}
+
+
+/* =========================================
+   AUTH SWITCH
+========================================= */
+
+.authSwitch {
+  text-align: center;
+
+  margin-top: 25px;
+
+  padding-top: 20px;
+
+  border-top: 1px solid var(--light-gray);
+
+  color: var(--text-light);
+
+  font-size: 0.9rem;
+}
+
+.authSwitch a {
+  color: var(--secondary);
+
+  font-weight: 600;
+
+  margin-left: 5px;
+}
+
+.authSwitch a:hover {
+  color: var(--secondary-hover);
+
+  text-decoration: underline;
+}
+
+
+/* =========================================
+   DIVIDER WITH TEXT
+========================================= */
+
+.orDivider {
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+
+  margin: 25px 0;
+
+  color: #999;
+
+  font-size: 0.8rem;
+}
+
+.orDivider::before,
+.orDivider::after {
+  content: '';
+
+  flex: 1;
+
+  height: 1px;
+
+  background: var(--light-gray);
+}
+
+
+/* =========================================
+   SOCIAL BUTTONS
+========================================= */
+
+.socialButtons {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 12px;
+}
+
+.socialBtn {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 11px;
+
+  background: var(--white);
+
+  border: 1px solid var(--border);
+
+  border-radius: var(--radius);
+
+  color: var(--text);
+
+  font-size: 0.85rem;
+
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition: var(--transition);
+}
+
+.socialBtn:hover {
+  border-color: var(--secondary);
+
+  color: var(--secondary);
+
+  transform: translateY(-1px);
+}
+
+
+/* =========================================
+   CHECKBOX
+========================================= */
+
+.checkboxGroup {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 9px;
+
+  color: var(--text-light);
+
+  font-size: 0.82rem;
+
+  line-height: 1.5;
+}
+
+.checkboxGroup input {
+  width: auto;
+
+  margin-top: 3px;
+
+  accent-color: var(--secondary);
+}
+
+.checkboxGroup a {
+  color: var(--secondary);
+
+  font-weight: 600;
+}
+
+
+/* =========================================
+   BACK TO HOME
+========================================= */
+
+.backHome {
+  display: block;
+
+  text-align: center;
+
+  margin-top: 20px;
+
+  color: var(--text-light);
+
+  font-size: 0.85rem;
+}
+
+.backHome:hover {
+  color: var(--secondary);
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .container {
+    min-height: calc(100vh - 70px);
+
+    padding: 30px 15px;
+  }
+
+  .formCard {
+    padding: 30px 22px;
+
+    border-radius: var(--radius);
+  }
+
+  .formCard h2 {
+    font-size: 1.55rem;
+  }
+
+  .logo h1 {
+    font-size: 1.7rem;
+  }
+
+  .socialButtons {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 400px) {
+
+  .container {
+    padding: 20px 10px;
+  }
+
+  .formCard {
+    padding: 25px 18px;
+
+    box-shadow: var(--shadow-md);
+  }
+
+  .formGroup input {
+    padding: 12px;
+  }
+
+  .submitBtn {
+    padding: 13px;
+  }
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .formCard,
+  .submitBtn,
+  .socialBtn {
+    animation: none;
+
+    transition: none;
+  }
+}

@@ -1,0 +1,805 @@
+/* =========================================
+   ROOM DETAILS PAGE
+   LUXY HOTEL - Luxury Gold Theme
+========================================= */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 25px;
+}
+
+.header h1 {
+  color: var(--primary);
+  margin: 0;
+  font-size: 2.2rem;
+  line-height: 1.2;
+}
+
+
+/* =========================================
+   PRICE TAG
+========================================= */
+
+.priceTag {
+  flex-shrink: 0;
+
+  background: linear-gradient(135deg,
+      var(--secondary),
+      var(--secondary-hover));
+
+  color: #121212;
+
+  padding: 12px 22px;
+
+  border-radius: var(--radius);
+
+  font-size: 1.5rem;
+
+  font-weight: 700;
+
+  box-shadow: var(--shadow-gold);
+
+  white-space: nowrap;
+}
+
+.priceTag span {
+  font-size: 0.85rem;
+
+  font-weight: 500;
+
+  opacity: 0.8;
+
+  margin-left: 3px;
+}
+
+
+/* =========================================
+   MAIN ROOM IMAGE
+========================================= */
+
+.mainImagePlaceholder {
+  position: relative;
+
+  height: 430px;
+
+  background:
+    linear-gradient(135deg,
+      #181818,
+      #292929);
+
+  color: var(--secondary);
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-size: 2rem;
+
+  font-weight: 700;
+
+  letter-spacing: 5px;
+
+  border-radius: var(--radius-lg);
+
+  margin-bottom: 45px;
+
+  overflow: hidden;
+
+  box-shadow: var(--shadow-lg);
+
+  border: 1px solid rgba(212, 175, 55, 0.15);
+}
+
+.mainImagePlaceholder img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.72;
+}
+
+.mainImagePlaceholder span {
+  position: relative;
+  z-index: 1;
+}
+
+.mainImagePlaceholder::before {
+  content: '';
+
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    radial-gradient(circle at center,
+      rgba(212, 175, 55, 0.12),
+      transparent 60%);
+
+  pointer-events: none;
+}
+
+.mainImagePlaceholder::after {
+  content: '';
+
+  position: absolute;
+
+  width: 180px;
+  height: 180px;
+
+  border: 1px solid rgba(212, 175, 55, 0.2);
+
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+
+/* =========================================
+   CONTENT GRID
+========================================= */
+
+.contentGrid {
+  display: grid;
+
+  grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+
+  gap: 45px;
+
+  align-items: start;
+}
+
+
+/* =========================================
+   ROOM DETAILS
+========================================= */
+
+.detailsSection {
+  min-width: 0;
+}
+
+.detailsSection h2 {
+  color: var(--primary);
+
+  border-bottom: 1px solid var(--border);
+
+  padding-bottom: 12px;
+
+  margin-top: 35px;
+
+  margin-bottom: 20px;
+
+  font-size: 1.6rem;
+
+  position: relative;
+}
+
+.detailsSection h2::after {
+  content: '';
+
+  position: absolute;
+
+  bottom: -1px;
+
+  left: 0;
+
+  width: 55px;
+
+  height: 2px;
+
+  background: var(--secondary);
+}
+
+.detailsSection h2:first-child {
+  margin-top: 0;
+}
+
+.detailsSection p {
+  color: var(--text-light);
+
+  font-size: 1rem;
+
+  line-height: 1.8;
+
+  margin-bottom: 15px;
+}
+
+
+/* =========================================
+   ROOM INFORMATION
+========================================= */
+
+.infoGrid {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 15px;
+
+  margin-top: 30px;
+
+  background: var(--surface);
+
+  padding: 22px;
+
+  border-radius: var(--radius-lg);
+
+  border: 1px solid var(--border);
+
+  box-shadow: var(--shadow-sm);
+}
+
+.infoGrid>div {
+  padding: 16px;
+
+  background: var(--background);
+
+  border-radius: var(--radius);
+
+  border: 1px solid transparent;
+
+  transition: var(--transition);
+}
+
+.infoGrid>div:hover {
+  border-color: var(--secondary);
+
+  transform: translateY(-2px);
+
+  box-shadow: var(--shadow-sm);
+}
+
+.infoGrid h4 {
+  margin: 0 0 6px;
+
+  color: var(--primary);
+
+  font-family: 'Outfit', sans-serif;
+
+  font-size: 0.85rem;
+
+  font-weight: 700;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.8px;
+}
+
+.infoGrid p {
+  margin: 0;
+
+  color: var(--text-light);
+
+  font-size: 0.95rem;
+}
+
+
+/* =========================================
+   AMENITIES
+========================================= */
+
+.amenitiesList {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 12px;
+
+  list-style: none;
+
+  padding: 0;
+
+  margin: 0;
+}
+
+.amenitiesList li {
+  position: relative;
+
+  padding: 14px 16px 14px 42px;
+
+  background: var(--surface);
+
+  border-radius: var(--radius);
+
+  border: 1px solid var(--border);
+
+  color: var(--text);
+
+  font-size: 0.95rem;
+
+  box-shadow: var(--shadow-sm);
+
+  transition: var(--transition);
+}
+
+.amenitiesList li::before {
+  content: '✓';
+
+  position: absolute;
+
+  left: 15px;
+
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  width: 20px;
+
+  height: 20px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: var(--secondary-light);
+
+  color: var(--secondary);
+
+  font-size: 0.75rem;
+
+  font-weight: 700;
+}
+
+.amenitiesList li:hover {
+  border-color: var(--secondary);
+
+  transform: translateY(-2px);
+
+  box-shadow: var(--shadow-gold);
+}
+
+
+/* =========================================
+   BOOKING SIDEBAR
+========================================= */
+
+.bookingSidebar {
+  position: sticky;
+
+  top: calc(var(--navbar-height) + 25px);
+
+  align-self: start;
+}
+
+
+/* =========================================
+   BOOKING CARD
+========================================= */
+
+.bookingCard {
+  background: var(--surface);
+
+  padding: 30px;
+
+  border-radius: var(--radius-lg);
+
+  border: 1px solid var(--border);
+
+  box-shadow: var(--shadow-md);
+
+  position: relative;
+
+  overflow: hidden;
+}
+
+.bookingCard::before {
+  content: '';
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: 4px;
+
+  background: linear-gradient(90deg,
+      var(--secondary),
+      var(--secondary-hover));
+}
+
+.bookingCard h3 {
+  margin: 0 0 25px;
+
+  color: var(--primary);
+
+  border-bottom: 1px solid var(--border);
+
+  padding-bottom: 15px;
+
+  font-size: 1.4rem;
+}
+
+
+/* =========================================
+   FORM GROUP
+========================================= */
+
+.formGroup {
+  margin-bottom: 18px;
+
+  display: flex;
+
+  flex-direction: column;
+}
+
+.formGroup label {
+  font-weight: 600;
+
+  margin-bottom: 8px;
+
+  color: var(--text);
+
+  font-size: 0.9rem;
+}
+
+.formGroup input {
+  padding: 12px 14px;
+
+  border: 1px solid var(--border);
+
+  border-radius: var(--radius);
+
+  background: var(--surface);
+
+  color: var(--text);
+
+  font-size: 0.95rem;
+
+  transition: var(--transition);
+}
+
+.formGroup input:hover {
+  border-color: #c8c8c8;
+}
+
+.formGroup input:focus {
+  outline: none;
+
+  border-color: var(--secondary);
+
+  box-shadow:
+    0 0 0 3px rgba(212, 175, 55, 0.12);
+}
+
+
+/* =========================================
+   BOOK BUTTON
+========================================= */
+
+.bookBtn {
+  width: 100%;
+
+  padding: 14px 20px;
+
+  margin-top: 10px;
+
+  background: linear-gradient(135deg,
+      var(--secondary),
+      var(--secondary-hover));
+
+  color: #121212;
+
+  border: none;
+
+  border-radius: var(--radius);
+
+  font-size: 1rem;
+
+  font-weight: 700;
+
+  letter-spacing: 0.3px;
+
+  box-shadow: var(--shadow-gold);
+
+  transition: var(--transition);
+
+  cursor: pointer;
+}
+
+.bookBtn:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 10px 30px rgba(212, 175, 55, 0.35);
+}
+
+.bookBtn:focus-visible {
+  outline: 3px solid rgba(212, 175, 55, 0.35);
+  outline-offset: 3px;
+}
+
+.bookBtn:active {
+  transform: translateY(0);
+}
+
+.bookBtn:disabled {
+  background: #b8b8b8;
+
+  color: #666;
+
+  box-shadow: none;
+
+  cursor: not-allowed;
+
+  transform: none;
+}
+
+
+/* =========================================
+   BOOKING NOTE
+========================================= */
+
+.bookingNote {
+  margin-top: 18px;
+
+  padding: 12px 14px;
+
+  background: var(--secondary-light);
+
+  border-radius: var(--radius);
+
+  color: var(--text-light);
+
+  font-size: 0.82rem;
+
+  line-height: 1.5;
+
+  text-align: center;
+}
+
+
+/* =========================================
+   AVAILABILITY MESSAGE
+========================================= */
+
+.availableMessage {
+  margin-top: 15px;
+
+  padding: 10px 14px;
+
+  border-radius: var(--radius);
+
+  background: #d1fae5;
+
+  color: #065f46;
+
+  font-size: 0.85rem;
+
+  font-weight: 600;
+}
+
+.unavailableMessage {
+  margin-top: 15px;
+
+  padding: 10px 14px;
+
+  border-radius: var(--radius);
+
+  background: #fee2e2;
+
+  color: #991b1b;
+
+  font-size: 0.85rem;
+
+  font-weight: 600;
+}
+
+
+/* =========================================
+   ROOM IMAGE SUPPORT
+========================================= */
+
+.roomImage {
+  width: 100%;
+
+  height: 430px;
+
+  object-fit: cover;
+
+  border-radius: var(--radius-lg);
+
+  margin-bottom: 45px;
+
+  box-shadow: var(--shadow-lg);
+
+  border: 1px solid var(--border);
+}
+
+.roomImage:hover {
+  transform: scale(1.005);
+}
+
+
+/* =========================================
+   ROOM CATEGORY BADGE
+========================================= */
+
+.roomCategory {
+  display: inline-flex;
+
+  align-items: center;
+
+  padding: 6px 13px;
+
+  margin-bottom: 12px;
+
+  background: var(--secondary-light);
+
+  color: var(--secondary-hover);
+
+  border-radius: 20px;
+
+  font-size: 0.78rem;
+
+  font-weight: 700;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.8px;
+}
+
+
+/* =========================================
+   ERROR MESSAGE
+========================================= */
+
+.errorMessage {
+  background: #fee2e2;
+
+  color: #991b1b;
+
+  padding: 12px 15px;
+
+  border-radius: var(--radius);
+
+  border-left: 4px solid var(--danger);
+
+  margin-bottom: 18px;
+
+  font-size: 0.9rem;
+
+  font-weight: 500;
+}
+
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+
+  .contentGrid {
+    grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr);
+
+    gap: 30px;
+  }
+
+  .mainImagePlaceholder,
+  .roomImage {
+    height: 380px;
+  }
+
+  .bookingCard {
+    padding: 24px;
+  }
+}
+
+
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+  .header {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 15px;
+  }
+
+  .header h1 {
+    font-size: 1.8rem;
+  }
+
+  .priceTag {
+    font-size: 1.25rem;
+
+    padding: 10px 16px;
+  }
+
+  .contentGrid {
+    grid-template-columns: 1fr;
+
+    gap: 30px;
+  }
+
+  .mainImagePlaceholder,
+  .roomImage {
+    height: 280px;
+
+    margin-bottom: 30px;
+
+    border-radius: var(--radius);
+  }
+
+  .mainImagePlaceholder {
+    font-size: 1.4rem;
+
+    letter-spacing: 3px;
+  }
+
+  .detailsSection h2 {
+    font-size: 1.4rem;
+
+    margin-top: 28px;
+  }
+
+  .infoGrid {
+    grid-template-columns: 1fr;
+
+    padding: 15px;
+  }
+
+  .amenitiesList {
+    grid-template-columns: 1fr;
+  }
+
+  .bookingSidebar {
+    position: static;
+
+    width: 100%;
+  }
+
+  .bookingCard {
+    padding: 22px;
+
+    border-radius: var(--radius);
+  }
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 450px) {
+
+  .header h1 {
+    font-size: 1.55rem;
+  }
+
+  .mainImagePlaceholder,
+  .roomImage {
+    height: 220px;
+  }
+
+  .mainImagePlaceholder {
+    font-size: 1.1rem;
+
+    letter-spacing: 2px;
+  }
+
+  .bookingCard h3 {
+    font-size: 1.25rem;
+  }
+
+  .formGroup input {
+    padding: 11px 12px;
+  }
+
+  .bookBtn {
+    padding: 13px;
+  }
+}

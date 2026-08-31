@@ -1,0 +1,751 @@
+/* =========================================
+   LUXY HOTEL - NAVBAR
+========================================= */
+
+.navbar {
+  position: fixed;
+
+  top: 0;
+  left: 0;
+  right: 0;
+
+  z-index: 1000;
+
+  height: var(--navbar-height);
+
+  background: rgba(18, 18, 18, 0.72);
+
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+
+  transition:
+    background 0.4s ease,
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+}
+
+
+/* =========================================
+   SCROLLED NAVBAR
+========================================= */
+
+.navbar.scrolled {
+  background: rgba(12, 12, 12, 0.97);
+
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+
+  border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+
+/* =========================================
+   INNER
+========================================= */
+
+.inner {
+  width: 100%;
+  max-width: 1280px;
+
+  height: 100%;
+
+  margin: 0 auto;
+  padding: 0 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 24px;
+}
+
+
+/* =========================================
+   LOGO
+========================================= */
+
+.logo {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  flex-shrink: 0;
+
+  color: var(--white);
+
+  cursor: pointer;
+}
+
+.logo:hover {
+  color: var(--secondary);
+}
+
+
+.logoIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--secondary);
+
+  font-size: 1.05rem;
+
+  line-height: 1;
+}
+
+
+.logoText {
+  font-family: 'Playfair Display', serif;
+
+  font-size: 1.3rem;
+
+  font-weight: 700;
+
+  letter-spacing: 3px;
+
+  color: var(--white);
+
+  white-space: nowrap;
+
+  transition: color 0.25s ease;
+}
+
+.logo:hover .logoText {
+  color: var(--secondary);
+}
+
+
+/* =========================================
+   NAVIGATION LINKS
+========================================= */
+
+.links {
+  flex: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 3px;
+}
+
+
+.navLink {
+  position: relative;
+
+  padding: 9px 14px;
+
+  color: rgba(255, 255, 255, 0.78);
+
+  font-size: 0.9rem;
+
+  font-weight: 500;
+
+  letter-spacing: 0.3px;
+
+  border-radius: 7px;
+
+  transition:
+    color 0.25s ease,
+    background 0.25s ease;
+}
+
+
+.navLink::after {
+  content: '';
+
+  position: absolute;
+
+  left: 50%;
+  bottom: 3px;
+
+  width: 0;
+  height: 2px;
+
+  transform: translateX(-50%);
+
+  background: linear-gradient(90deg,
+      var(--secondary-hover),
+      var(--secondary));
+
+  border-radius: 5px;
+
+  transition: width 0.3s ease;
+}
+
+
+.navLink:hover {
+  color: var(--white);
+
+  background: rgba(255, 255, 255, 0.04);
+}
+
+
+.navLink:hover::after {
+  width: calc(100% - 28px);
+}
+
+
+/* =========================================
+   ACTIVE LINK
+========================================= */
+
+.activeLink {
+  color: var(--secondary) !important;
+
+  font-weight: 600;
+}
+
+
+.activeLink::after {
+  width: calc(100% - 28px) !important;
+}
+
+
+/* =========================================
+   AUTH CONTROLS
+========================================= */
+
+.authControls {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  flex-shrink: 0;
+}
+
+
+/* =========================================
+   LOGIN
+========================================= */
+
+.loginBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 8px 19px;
+
+  color: rgba(255, 255, 255, 0.85);
+
+  font-size: 0.88rem;
+
+  font-weight: 500;
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  border-radius: 7px;
+
+  background: transparent;
+
+  transition: all 0.25s ease;
+}
+
+
+.loginBtn:hover {
+  color: var(--white);
+
+  border-color: rgba(255, 255, 255, 0.4);
+
+  background: rgba(255, 255, 255, 0.06);
+
+  transform: translateY(-1px);
+}
+
+
+/* =========================================
+   REGISTER
+========================================= */
+
+.registerBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 9px 20px;
+
+  background:
+    linear-gradient(135deg,
+      var(--secondary),
+      var(--secondary-hover));
+
+  color: #121212;
+
+  font-size: 0.88rem;
+
+  font-weight: 700;
+
+  letter-spacing: 0.3px;
+
+  border-radius: 7px;
+
+  box-shadow:
+    0 4px 14px rgba(212, 175, 55, 0.3);
+
+  transition: all 0.25s ease;
+}
+
+
+.registerBtn:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 7px 22px rgba(212, 175, 55, 0.45);
+}
+
+
+/* =========================================
+   USER MENU
+========================================= */
+
+.userMenu {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+}
+
+
+/* =========================================
+   USER AVATAR
+========================================= */
+
+.avatar {
+  width: 36px;
+  height: 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background:
+    linear-gradient(135deg,
+      var(--secondary),
+      var(--secondary-hover));
+
+  color: #121212;
+
+  font-size: 0.8rem;
+
+  font-weight: 700;
+
+  border: 2px solid rgba(212, 175, 55, 0.4);
+
+  box-shadow:
+    0 3px 10px rgba(212, 175, 55, 0.2);
+}
+
+
+/* =========================================
+   USER NAME
+========================================= */
+
+.userName {
+  max-width: 120px;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+
+  color: rgba(255, 255, 255, 0.85);
+
+  font-size: 0.85rem;
+
+  font-weight: 500;
+}
+
+
+/* =========================================
+   LOGOUT
+========================================= */
+
+.logoutBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 7px 15px;
+
+  background: transparent;
+
+  color: rgba(255, 255, 255, 0.7);
+
+  font-size: 0.84rem;
+
+  font-weight: 500;
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  border-radius: 7px;
+
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+}
+
+
+.logoutBtn:hover {
+  color: var(--danger);
+
+  border-color: var(--danger);
+
+  background: rgba(217, 56, 56, 0.08);
+}
+
+
+/* =========================================
+   HAMBURGER
+========================================= */
+
+.hamburger {
+  display: none;
+
+  width: 38px;
+  height: 38px;
+
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+
+  padding: 5px;
+
+  background: transparent;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  border-radius: 7px;
+
+  cursor: pointer;
+}
+
+
+.hamburger span {
+  display: block;
+
+  width: 20px;
+  height: 2px;
+
+  background: var(--white);
+
+  border-radius: 5px;
+
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+}
+
+
+/* =========================================
+   HAMBURGER OPEN
+========================================= */
+
+.hamburgerOpen span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.hamburgerOpen span:nth-child(2) {
+  opacity: 0;
+
+  transform: scaleX(0);
+}
+
+.hamburgerOpen span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+
+/* =========================================
+   MOBILE MENU
+========================================= */
+
+.mobileMenu {
+  display: none;
+
+  flex-direction: column;
+
+  width: 100%;
+
+  padding: 12px 16px 18px;
+
+  background: rgba(10, 10, 10, 0.98);
+
+  border-top:
+    1px solid rgba(212, 175, 55, 0.15);
+
+  box-shadow:
+    0 15px 30px rgba(0, 0, 0, 0.25);
+
+  animation: mobileMenuOpen 0.25s ease;
+}
+
+
+@keyframes mobileMenuOpen {
+  from {
+    opacity: 0;
+
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================================
+   MOBILE LINKS
+========================================= */
+
+.mobileLink {
+  display: block;
+
+  width: 100%;
+
+  padding: 12px 15px;
+
+  color: rgba(255, 255, 255, 0.8);
+
+  background: transparent;
+
+  border: none;
+
+  border-radius: 8px;
+
+  text-align: left;
+
+  font-family: 'Outfit', sans-serif;
+
+  font-size: 0.94rem;
+
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+
+.mobileLink:hover {
+  color: var(--white);
+
+  background: rgba(255, 255, 255, 0.06);
+}
+
+
+/* =========================================
+   MOBILE ACTIVE LINK
+========================================= */
+
+.mobileLink.activeLink {
+  color: var(--secondary) !important;
+
+  background: rgba(212, 175, 55, 0.08);
+}
+
+
+/* =========================================
+   MOBILE CTA
+========================================= */
+
+.mobileCta {
+  margin-top: 5px;
+
+  background:
+    linear-gradient(135deg,
+      var(--secondary),
+      var(--secondary-hover)) !important;
+
+  color: #121212 !important;
+
+  font-weight: 700;
+
+  text-align: center;
+
+  box-shadow:
+    0 4px 15px rgba(212, 175, 55, 0.25);
+}
+
+
+.mobileCta:hover {
+  background:
+    linear-gradient(135deg,
+      var(--secondary-hover),
+      var(--secondary)) !important;
+}
+
+
+/* =========================================
+   MOBILE LOGOUT
+========================================= */
+
+.mobileLogout {
+  color: #f87171 !important;
+}
+
+
+.mobileLogout:hover {
+  background: rgba(217, 56, 56, 0.08);
+}
+
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.mobileDivider {
+  width: 100%;
+
+  height: 1px;
+
+  background: rgba(255, 255, 255, 0.08);
+
+  margin: 8px 0;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+
+  .links {
+    gap: 0;
+  }
+
+  .navLink {
+    padding-left: 10px;
+    padding-right: 10px;
+
+    font-size: 0.85rem;
+  }
+
+  .loginBtn,
+  .registerBtn {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 900px) {
+
+  .navbar {
+    height: auto;
+
+    min-height: var(--navbar-height);
+
+    flex-direction: column;
+  }
+
+  .inner {
+    min-height: var(--navbar-height);
+
+    padding: 0 20px;
+  }
+
+  .links,
+  .authControls {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .mobileMenu {
+    display: flex;
+  }
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 500px) {
+
+  .inner {
+    padding: 0 15px;
+  }
+
+  .logoText {
+    font-size: 1.1rem;
+
+    letter-spacing: 2px;
+  }
+
+  .logoIcon {
+    font-size: 0.9rem;
+  }
+
+  .hamburger {
+    width: 36px;
+    height: 36px;
+  }
+
+  .mobileMenu {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.navLink:focus-visible,
+.loginBtn:focus-visible,
+.registerBtn:focus-visible,
+.logoutBtn:focus-visible,
+.hamburger:focus-visible,
+.mobileLink:focus-visible {
+  outline: 2px solid var(--secondary);
+
+  outline-offset: 3px;
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .navbar,
+  .navLink,
+  .loginBtn,
+  .registerBtn,
+  .logoutBtn,
+  .hamburger span,
+  .mobileMenu {
+    transition: none;
+
+    animation: none;
+  }
+}
